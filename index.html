@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reloj y Cuenta Regresiva</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    #hora { font-size: 2em; margin-bottom: 20px; }
+    #cuenta { font-size: 1.5em; color: darkblue; }
+  </style>
+</head>
+<body>
+  <div id="hora"></div>
+  <div id="cuenta"></div>
+
+  <script>
+    const fechaObjetivo = new Date("Feb 6, 2026 18:00:00").getTime();
+
+    function actualizar() {
+      // Hora actual
+      const ahora = new Date();
+      document.getElementById("hora").innerText = 
+        ahora.toLocaleTimeString("es-AR");
+
+      // Diferencia
+      const restante = fechaObjetivo - ahora.getTime();
+      if (restante > 0) {
+        const dias = Math.floor(restante / (1000*60*60*24));
+        const horas = Math.floor((restante % (1000*60*60*24)) / (1000*60*60));
+        const minutos = Math.floor((restante % (1000*60*60)) / (1000*60));
+        const segundos = Math.floor((restante % (1000*60)) / 1000);
+
+        document.getElementById("cuenta").innerText =
+          `${dias} días ${horas} horas ${minutos} min ${segundos} seg`;
+      } else {
+        document.getElementById("cuenta").innerText = "¡Llegó la fecha!";
+      }
+    }
+
+    setInterval(actualizar, 1000);
+    actualizar();
+  </script>
+</body>
+</html>
